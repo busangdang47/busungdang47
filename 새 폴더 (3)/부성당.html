@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>부성당 | 제천 베이커리 카페</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      font-family: 'Noto Sans KR', sans-serif;
+      margin: 0;
+      background-color: #f7f7f7;
+      color: #333;
+      line-height: 1.6;
+    }
+    #preloader {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: #fff8f0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 9999;
+      font-size: 1.5em;
+      color: #ff6f61;
+      font-weight: bold;
+      animation: fadeOut 1s ease forwards;
+      animation-delay: 2s;
+    }
+    @keyframes fadeOut {
+      to { opacity: 0; visibility: hidden; }
+    }
+    header {
+      background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+      color: #333;
+      padding: 60px 20px;
+      text-align: center;
+    }
+    header h1 {
+      font-size: 3em;
+      margin-bottom: 10px;
+    }
+    header p {
+      font-size: 1.2em;
+      color: #555;
+    }
+    section {
+      padding: 60px 20px;
+      max-width: 1000px;
+      margin: auto;
+    }
+    h2 {
+      font-size: 2em;
+      margin-bottom: 30px;
+      color: #222;
+      text-align: center;
+    }
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+    }
+    .menu-card {
+      background: #fff;
+      border-radius: 12px;
+      padding: 20px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+      transition: transform 0.3s ease;
+    }
+    .menu-card:hover {
+      transform: translateY(-5px);
+    }
+    .menu-card h3 {
+      margin-top: 0;
+      font-size: 1.2em;
+      color: #ff6f61;
+    }
+    .menu-card p {
+      font-size: 0.95em;
+      color: #555;
+    }
+    .gallery {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .gallery img {
+      width: 100%;
+      max-width: 280px;
+      border-radius: 10px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      transition: transform 0.3s ease;
+    }
+    .gallery img:hover {
+      transform: scale(1.05);
+    }
+    .map-container {
+      width: 100%;
+      height: 400px;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      margin-bottom: 20px;
+    }
+    .map-links {
+      text-align: center;
+      margin-top: 10px;
+    }
+    .map-links a {
+      margin: 0 10px;
+      color: #0077cc;
+      text-decoration: none;
+      font-weight: bold;
+    }
+    .map-links a:hover {
+      text-decoration: underline;
+    }
+    .contact-buttons {
+      text-align: center;
+      margin-top: 30px;
+    }
+    .contact-buttons a {
+      display: inline-block;
+      margin: 10px;
+      padding: 12px 24px;
+      background-color: #ff6f61;
+      color: #fff;
+      border-radius: 30px;
+      text-decoration: none;
+      font-weight: bold;
+      transition: background 0.3s ease;
+    }
+    .contact-buttons a:hover {
+      background-color: #e85c50;
+    }
+    .reviews {
+      background-color: #fff;
+      border-radius: 12px;
+      padding: 30px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+      max-width: 700px;
+      margin: auto;
+    }
+    .reviews p {
+      font-style: italic;
+      color: #444;
+      margin-bottom: 20px;
+    }
+    .faq p {
+      margin-bottom: 20px;
+      color: #555;
+    }
+    .faq strong {
+      color: #333;
+    }
+    .seasonal-banner {
+      background:#fff0e6;
+      border-radius:12px;
+      padding:30px;
+      text-align:center;
+      margin-bottom: 40px;
+    }
+    footer {
+      background-color: #f0f0f0;
+      text-align: center;
+      padding: 30px 20px;
+      font-size: 0.9em;
+      color: #777;
+    }
+    @media (max-width: 768px) {
+      header h1 { font-size: 2em; }
+      h2 { font-size: 1.5em; }
+      .menu-grid { grid-template-columns: 1fr; }
+      .gallery img { max-width: 100%; }
+      section { padding: 40px 15px; }
+      .contact-buttons a { width: 100%; margin: 10px 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <div id="preloader">부성당에 오신 걸 환영합니다 ☕ 잠시만 기다려 주세요.</div>
+
+  <header>
+    <h1>부성당</h1>
+    <p>제천의 정성 가득한 베이커리 카페</p>
+  </header>
+
+  <section>
+    <h2>About Us</h2>
+    <p style="text-align:center;">부성당은 제과기능장이 직접 운영하는 감성 베이커리 카페입니다.<br>
+    매일 아침 정성스럽게 구워낸 빵과 향긋한 커피, 그리고 자연과 어우러진 정원이 여러분을 기다립니다.</p>
+  </section>
+
+  <section class="seasonal-banner">
+    <h2>🎃메뉴 추천</h2>
+    <p style="font-size:1.1em;">아이스 아메리카노와 소금빵을 함꼐 드셔보세요!<br>환상적인 맛이 펼쳐집니다!</p>
+  </section>
+
+  <section>
+    <h2>Signature Menu</h2>
+    <div class="menu-grid">
+      <div class="menu-card">
+        <h3>마스카포네 크루아상</h3>
+        <p>부드러운 크림과 바삭한 크루아상의 조화</p>
+      </div>
+      <div class="menu-card">
+        <h3>생크림 찹쌀떡빵</h3>
+        <p>쫀득한 찹쌀과 달콤한 생크림의 환상적인 만남</p>
+      </div>
+      <div class="menu-card">
+        <h3>무가당 단호박빵</h3>
+        <p>건강한 단맛, 단호박의 깊은 풍미</p>
+      </div>
+      <div class="menu-card">
+        <h3>크림치즈 타르트</h3>
+        <p>진한 치즈와 바삭한 타르트의 완벽한 밸런스</p>
+      </div>
+      <div class="menu-card">
+        <h3>돌체라떼</h3>
+        <p>부드럽고 달콤한 라떼로 여유로운 오후를 선사합니다!</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Location & Hours</h2>
+    <p style="text-align:center;"><strong>주소:</strong> 충청북도 제천시 명동 226-6 (용두천로 47 1층)<br>
+       <strong>운영 시간:</strong> 매일 09:00 ~ 22:00<br>
+       <strong>전화번호:</strong> 070-5154-7012<br>
+       <strong>주차:</strong> 전용 주차장 및 도로변 무료 주차 가능</p>
+
+    <div class="map-container">
+      <iframe
+        width="100%"
+        height="100%"
+        frameborder="0"
+        style="border:0"
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3247.174434158452!2d128.1935!3d37.1356!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3564e3b3b7f3c3a3%3A0x7f6c5e9a6a2c3e6!2z7J2067O07Yq567OE7IucIOyYpOyEnOyEvO2VnO2YuA!5e0!3m2!1sko!2skr!4v1690000000000"
+        allowfullscreen
+        loading="lazy">
+      </iframe>
+    </div>
+
+    <div class="map-links">
+      📍 <a href="https://map.naver.com/v5/search/제천%20부성당" target="_blank">네이버 지도에서 보기</a>
+      🗺️ <a href="https://map.kakao.com/?q=부성당" target="_blank">카카오 지도에서 보기</a>
+    </div>
+  </section>
+
+  <section>
+    <h2>Gallery</h2>
+    <div class="gallery">
+      <img src="image1.jpg" alt="카페 내부">
+      <img src="image2.jpg" alt="제천 맛집">
+      <img src="image3.jpg" alt="대표 메뉴">
+    </div>
+  </section>
+
+  <section class="reviews">
+    <h2>고객 후기</h2>
+    <p>“빵이 정말 맛있고 분위기도 좋아요. 제천 오면 꼭 들러야 할 곳!”</p>
+    <p>“정원이 너무 예뻐서 사진 찍기 딱이에요. 커피도 향이 좋아요.”</p>
+    <p>“직원분들 친절하고 메뉴 하나하나 정성이 느껴져요.”</p>
+  </section>
+
+  <section class="faq">
+    <h2>FAQ</h2>
+    <p><strong>Q. 반려동물 동반 가능한가요?</strong><br>A. 야외 정원 좌석에서는 가능합니다!</p>
+    <p><strong>Q. 예약은 어떻게 하나요?</strong><br>A.예약은 받지않습니다! 편하게 방문해 주세요!.</p>
+    <p><strong>Q. 포장도 가능한가요?</strong><br>A. 모든 메뉴 포장 가능합니다. 단체 주문도 환영합니다.</p>
+  </section>
+
+  <section>
+    <h2>Contact & SNS</h2>
+    <p style="text-align:center;">단체 예약 및 포장 문의는 전화 또는 인스타그램 DM으로 연락 주세요.</p>
+    <div class="contact-buttons">
+      <a href="tel:07051547012">📞 전화하기</a>
+      <a href="https://www.instagram.com/busungdang47/" target="_blank">📸 인스타 DM</a>
+    </div>
+  </section>
+
+  <footer>
+    © 2025 부성당. All rights reserved.
+  </footer>
+
+  <script>
+    // 로딩 화면 제거
+    window.addEventListener('load', () => {
+      const preloader = document.getElementById('preloader');
+      setTimeout(() => {
+        preloader.style.display = 'none';
+      }, 2000); // 2초 후 제거
+    });
+  </script>
+
+</body>
+</html>
